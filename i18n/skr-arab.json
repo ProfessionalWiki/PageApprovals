@@ -1,0 +1,34 @@
+{
+	"@metadata": {
+		"authors": [
+			"Saraiki",
+			"Tauqeerkhansurani"
+		]
+	},
+	"pageapprovals-description": "تساں دی wiki کیتے معیار قابو۔ ورقے منظور کرو، ونکیاں کوں منظور کرݨ آلے تفویض کرو، اپݨیاں منظوری درخواستاں ݙیکھو، تے ورقیاں دی منظوری حالت ݙیکھو۔",
+	"manageapprovers": "منظوری ݙیوݨ آلے منیج کرو",
+	"pageapprovals-status-approved": "منظور",
+	"pageapprovals-status-not-approved": "منظور کائنی",
+	"pageapprovals-approve-page-text": "$1 ایہ ورقہ $2 کوں $3 تے منظور کیتا",
+	"pageapprovals-approve-button": "ورقہ منظور کرو",
+	"pageapprovals-unapprove-button": "ورقہ غیر منظور کرو",
+	"right-manage-approvers": "منظور کرݨ آلے سنبھالو",
+	"action-manage-approvers": "منظور کرݨ آلے سنبھالو",
+	"pageapprovals-approved": "ورقہ منظور تھیا",
+	"pageapprovals-unapproved": "ورقہ غیر منظور",
+	"pageapprovals-approve-authorization-failed": "منظوری ناکام تھئی۔ تہاکوں ایہ ورقہ منظور کرݨ دی اجازت کائنی۔",
+	"pageapprovals-unapprove-authorization-failed": "غیر منظوری ناکام تھئی۔ تہاکوں ایہ ورقہ غیر منظور کرݨ دی اجازت کائنی۔",
+	"pageapprovals-approve-invalid-page": "منظوری ناکام تھئی۔ ایہ ورقہ موجود کائنی۔",
+	"pageapprovals-unapprove-invalid-page": "غیر منظوری ناکام تھئی۔ ایہ ورقہ موجود کائنی۔",
+	"pageapprovals-approve-outdated-revision": "منظوری ناکام تھئی۔ تُساں صرف ورقے دا تازہ ترین نسخہ منظور کر سڳدے ہو۔",
+	"pageapprovals-unapprove-outdated-revision": "غیر منظوری ناکام تھئی۔ تُساں صرف ورقے دا تازہ ترین نسخہ غیر منظور کر سڳدے ہو۔",
+	"pendingapprovals": "زیر التواء منظوریاں",
+	"pageapprovals-pending-approvals-page": "ورقہ",
+	"pageapprovals-pending-approvals-categories": "رلدیاں ونکیاں",
+	"pageapprovals-pending-approvals-last-edit-time": "چھیکڑی ترمیم",
+	"pageapprovals-pending-approvals-last-edit-by": "چھیکڑی ایڈیٹر",
+	"pageapprovals-no-categories": "تُساں کہیں ونکی کیتے منظور کرݨ آلے مقرر کائنی۔",
+	"pageapprovals-no-pending-approvals": "تہاݙی کوئی زیر التواء منظوری کائنی۔",
+	"pageapprovals-pending-approval-count": "تہاݙیاں $1 زیر التواء {{PLURAL:$1|منظوری|منظوریاں}} ہن۔",
+	"pageapprovals-not-logged-in": "اپݨیاں زیر التواء منظوریاں ݙیکھݨ کیتے لاگ ان کرو۔"
+}
