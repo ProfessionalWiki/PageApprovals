@@ -8,10 +8,14 @@ use ALItem;
 use ALRow;
 use ALTree;
 use MediaWiki\Installer\DatabaseUpdater;
+use MediaWiki\MediaWikiServices;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Parser\ParserOutput;
+use MediaWiki\Revision\RevisionRecord;
+use MediaWiki\Revision\SlotRecord;
 use ProfessionalWiki\PageApprovals\PageApprovals;
 use ProfessionalWiki\PageApprovals\Presentation\OutputPageUiPresenter;
+use WikiPage;
 
 class PageApprovalsHooks {
 
@@ -31,6 +35,27 @@ class PageApprovalsHooks {
 		return $out->isArticle()
 			&& $out->getRevisionId() !== null // Exclude non-existing pages
 			&& $out->isRevisionCurrent();
+	}
+
+	/**
+	 * The HTML comparison misses slots that are rendered in the browser, such as NeoWiki's structured data.
+	 */
+	public static function onRevisionFromEditComplete( WikiPage $wikiPage, RevisionRecord $revision ): void {
+		if ( self::changesSlotOtherThanMain( $revision ) ) {
+			PageApprovals::getInstance()->newEvaluateApprovalStateAction()->unapproveIfApproved( $wikiPage->getId() );
+		}
+	}
+
+	private static function changesSlotOtherThanMain( RevisionRecord $revision ): bool {
+		$parent = MediaWikiServices::getInstance()->getRevisionLookup()->getRevisionById( (int)$revision->getParentId() );
+
+		if ( $parent === null ) {
+			return false;
+		}
+
+		$changedRoles = $revision->getSlots()->getRolesWithDifferentContent( $parent->getSlots() );
+
+		return array_diff( $changedRoles, [ SlotRecord::MAIN ] ) !== [];
 	}
 
 	public static function onLoadExtensionSchemaUpdates( DatabaseUpdater $updater ): void {
