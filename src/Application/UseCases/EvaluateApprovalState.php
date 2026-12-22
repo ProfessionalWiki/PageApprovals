@@ -16,10 +16,17 @@ class EvaluateApprovalState {
 	}
 
 	public function evaluate( int $pageId, string $currentPageHtml ): void {
-		if ( !$this->htmlIsTheSame( $currentPageHtml, $this->getApprovedHtmlForPage( $pageId ) ?? '' )
-			&& $this->approvalLog->getApprovalState( $pageId )?->isApproved === true
-		) {
-			$this->unapprovePage( $pageId );
+		if ( !$this->htmlIsTheSame( $currentPageHtml, $this->getApprovedHtmlForPage( $pageId ) ?? '' ) ) {
+			$this->unapproveIfApproved( $pageId );
+		}
+	}
+
+	/**
+	 * Call directly for changes that the page's HTML does not show.
+	 */
+	public function unapproveIfApproved( int $pageId ): void {
+		if ( $this->approvalLog->getApprovalState( $pageId )?->isApproved === true ) {
+			$this->approvalLog->unapprovePage( pageId: $pageId, userId: null );
 		}
 	}
 
@@ -33,10 +40,6 @@ class EvaluateApprovalState {
 
 	private function getApprovedHtmlForPage( int $pageId ): ?string {
 		return $this->htmlRepository->getApprovedHtml( $pageId );
-	}
-
-	private function unapprovePage( int $pageId ): void {
-		$this->approvalLog->unapprovePage( pageId: $pageId, userId: null );
 	}
 
 }
