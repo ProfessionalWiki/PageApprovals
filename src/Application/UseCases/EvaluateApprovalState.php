@@ -35,7 +35,15 @@ class EvaluateApprovalState {
 	}
 
 	private function normalizeHtml( string $html ): string {
-		return preg_replace( '/id="smw-[^"]+"/', '', $html ) ?? '';
+		return preg_replace(
+			[
+				'/id="smw-[^"]+"/', // Different on each parse
+				'/ (?:data-mw-wikitext=""|loading="lazy")(?=[^<>]*>)/', // New in MediaWiki 1.47
+				'/ srcset="(?:[^"]*, )?([^" ]+) [\d.]+x"(?=[^<>]*>)/', // MediaWiki 1.46 dropped all but the largest image
+			],
+			[ '', '', ' srcset="$1"' ],
+			$html
+		) ?? $html;
 	}
 
 	private function getApprovedHtmlForPage( int $pageId ): ?string {

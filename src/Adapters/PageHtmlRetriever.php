@@ -21,13 +21,24 @@ class PageHtmlRetriever {
 			return null;
 		}
 
-		$parserOutput = $page->getParserOutput( ParserOptions::newFromAnon() );
+		$parserOutput = $page->getParserOutput( $this->newLegacyParserOptions() );
 
 		if ( $parserOutput === false ) {
 			return null;
 		}
 
-		return $parserOutput->getRawText();
+		/** @psalm-suppress InternalMethod Public since MediaWiki 1.45 */
+		return $parserOutput->getContentHolderText();
+	}
+
+	/**
+	 * MediaWiki 1.47 switched to Parsoid, which generates different HTML. Using that would unapprove all pages that got
+	 * approved on an older version.
+	 */
+	private function newLegacyParserOptions(): ParserOptions {
+		$options = ParserOptions::newFromAnon();
+		$options->setOption( 'useParsoid', false ); // Before 1.45, setUseParsoid( false ) enables Parsoid
+		return $options;
 	}
 
 }
