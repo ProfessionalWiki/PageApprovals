@@ -32,7 +32,7 @@ See the [Page Approvals usage documentation](https://professional.wiki/en/extens
 Platform requirements:
 
 * [PHP] 8.1 or later (tested up to 8.3)
-* [MediaWiki] 1.39 or later (1.43 needed for the latest version, tested up to 1.45)
+* [MediaWiki] 1.39 or later (1.43 needed for the latest version, tested up to 1.47)
 
 The recommended way to install the Page Approvals extension is with [Composer] and
 [MediaWiki's built-in support for Composer][Composer install].
@@ -92,6 +92,16 @@ VALUES (1, 'TestCat|TestCat2');
 ```
 
 ## Release Notes
+
+### Version 2.3.0 - 2026-12-23
+
+* Added support for MediaWiki 1.46 and 1.47
+  * When you upgrade MediaWiki to 1.46 or later, approved pages with default-size or SVG images become unapproved,
+    because MediaWiki now shows these images differently. To keep their approvals, add
+    `$wgDefaultUserOptions['thumbsize'] = 6;` and `$wgSVGNativeRendering = false;` to `LocalSettings.php` as part of the
+    upgrade
+* Pages are now also unapproved when their [NeoWiki](https://neowiki.ai) data changes
+* Updated translations
 
 ### Version 2.2.0 - 2026-04-09
 
