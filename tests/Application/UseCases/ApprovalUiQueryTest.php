@@ -22,12 +22,6 @@ class ApprovalUiQueryTest extends PageApprovalsIntegrationTest {
 	private const APPROVER_CATEGORY = 'TestCat';
 	private const CATEGORY_WITH_SPACES = 'Test - Category';
 
-	protected function setUp(): void {
-		parent::setUp();
-
-		$this->tablesUsed = [ 'page', 'revision', 'categorylinks' ];
-	}
-
 	public function testPageWithNoApprovalsIsNotApproved(): void {
 		$uiArguments = $this->newApprovalUiQuery()->getUiState( $this->createArticle() );
 
@@ -41,7 +35,7 @@ class ApprovalUiQueryTest extends PageApprovalsIntegrationTest {
 		$page = $this->createPageWithCategories( $categories );
 
 		$outputPage = RequestContext::newExtraneousContext( $page->getTitle() )->getOutput();
-		$outputPage->addParserOutput( $page->getParserOutput() );
+		$outputPage->addParserOutputMetadata( $page->getParserOutput() );
 		$outputPage->setArticleFlag( true );
 		$outputPage->setRevisionId( $page->getLatest() );
 

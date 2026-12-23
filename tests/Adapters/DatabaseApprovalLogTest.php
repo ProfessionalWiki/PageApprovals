@@ -16,11 +16,6 @@ use Wikimedia\Timestamp\ConvertibleTimestamp;
  */
 class DatabaseApprovalLogTest extends MediaWikiIntegrationTestCase {
 
-	protected function setUp(): void {
-		parent::setUp();
-		$this->tablesUsed[] = 'approval_log';
-	}
-
 	private function newApprovalLog(): ApprovalLog {
 		return new DatabaseApprovalLog( $this->db );
 	}
