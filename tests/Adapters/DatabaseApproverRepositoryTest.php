@@ -14,11 +14,6 @@ use ProfessionalWiki\PageApprovals\Application\ApproverRepository;
  */
 class DatabaseApproverRepositoryTest extends MediaWikiIntegrationTestCase {
 
-	protected function setUp(): void {
-		parent::setUp();
-		$this->tablesUsed[] = 'approver_config';
-	}
-
 	private function newRepository(): ApproverRepository {
 		return new DatabaseApproverRepository( $this->db );
 	}
