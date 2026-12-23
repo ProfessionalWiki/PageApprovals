@@ -56,6 +56,7 @@
 	},
 
 	"Hooks": {
+		"ArticleParserOptions": "ProfessionalWiki\\PageApprovals\\EntryPoints\\PageApprovalsHooks::onArticleParserOptions",
 		"OutputPageParserOutput": "ProfessionalWiki\\PageApprovals\\EntryPoints\\PageApprovalsHooks::onOutputPageParserOutput",
 		"RevisionFromEditComplete": "ProfessionalWiki\\PageApprovals\\EntryPoints\\PageApprovalsHooks::onRevisionFromEditComplete",
 		"LoadExtensionSchemaUpdates": "ProfessionalWiki\\PageApprovals\\EntryPoints\\PageApprovalsHooks::onLoadExtensionSchemaUpdates",

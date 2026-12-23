@@ -4,8 +4,10 @@ declare( strict_types = 1 );
 
 namespace ProfessionalWiki\PageApprovals\Tests\Integration\HookHandler;
 
+use Article;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Output\OutputPage;
+use MediaWiki\Parser\ParserOptions;
 use MediaWiki\Parser\ParserOutput;
 use ProfessionalWiki\PageApprovals\EntryPoints\PageApprovalsHooks;
 use ProfessionalWiki\PageApprovals\Tests\PageApprovalsIntegrationTest;
@@ -21,7 +23,6 @@ class PageApprovalsHooksTest extends PageApprovalsIntegrationTest {
 
 	protected function setUp(): void {
 		parent::setUp();
-		$this->tablesUsed[] = 'approver_config';
 
 		$page = $this->createPageWithText( 'Test page content' );
 
@@ -44,7 +45,7 @@ class PageApprovalsHooksTest extends PageApprovalsIntegrationTest {
 	public function testOnOutputPageBeforeHTMLUiIsShown() {
 		$parserOutput = new ParserOutput( 'Test page content' );
 		$parserOutput->addCategory( 'ApprovalCategory', 'ApprovalCategory' );
-		$this->out->addParserOutput( $parserOutput );
+		$this->out->addParserOutputMetadata( $parserOutput );
 
 		$approverRepository = PageApprovals::getInstance()->getApproverRepository();
 		$approverRepository->setApproverCategories( 1, [ 'ApprovalCategory' ] );
@@ -56,6 +57,20 @@ class PageApprovalsHooksTest extends PageApprovalsIntegrationTest {
 			$this->out->getIndicators(),
 			'The page approval status should be displayed with a matching category.'
 		);
+	}
+
+	public function testPagesWithoutApproversKeepTheirParser() {
+		PageApprovals::getInstance()->getApproverRepository()->setApproverCategories( 1, [ 'ApprovalCategory' ] );
+		$article = Article::newFromWikiPage(
+			$this->createPageWithCategories( [ 'OtherCategory' ] ),
+			RequestContext::getMain()
+		);
+		$parserOptions = ParserOptions::newFromAnon();
+		$parserOptions->setOption( 'useParsoid', true );
+
+		PageApprovalsHooks::onArticleParserOptions( $article, $parserOptions );
+
+		$this->assertTrue( $parserOptions->getUseParsoid() );
 	}
 
 }
