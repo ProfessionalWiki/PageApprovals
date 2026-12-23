@@ -98,7 +98,9 @@ module.exports = defineComponent( {
 
 <style lang="less">
 .ext-pageapprovals {
-	.cdx-toggle-button .cdx-tooltip {
+	--mix-blend-mode-blend: normal; // Keep the tooltip above the page tabs, on MediaWiki 1.46+
+
+	.cdx-tooltip {
 		white-space: normal; // Fix incorrect wrapping in tooltip inheriting from the menu button
 	}
 }
